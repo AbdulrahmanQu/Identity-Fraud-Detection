@@ -14,48 +14,50 @@ takeover (ATO) attempts.
 - **Synthetic Data Generation:** Simulates high-dimensional
   authentication logs including `geo_velocity`, `asn_risk`, and
   `device_rarity`.
-- **Imbalance Mitigation:** Utilizes **SMOTE** (Synthetic Minority
-  Over-sampling Technique) to address the extreme class imbalance
-  (<1% fraud) typical in identity datasets.
+- **Imbalance Mitigation:** Utilizes **SMOTE** to address extreme class imbalance.
 - **Dual-Model Approach:**
-  - **Random Forest (RF):** Serves as an interpretable baseline model.
-  - **Deep Neural Network (DNN):** A multi-layer perceptron designed
-    to capture non-linear feature interactions and maximize Recall.
-- **Explainable AI (XAI):** Integrates **SHAP** analysis to ensure
-  model decisions are audit-ready and transparent.
+  - **Random Forest (RF):** Interpretable baseline model.
+  - **Deep Neural Network (DNN):** Designed to capture complex nonlinear
+    interactions and maximize Recall.
+- **Explainable AI (XAI):** Uses **SHAP** for transparent model decisions.
 
 ## 📂 Project Structure
 
-- `main.py`: Complete source code for data generation, training,
-  and evaluation.
-- `requirements.txt`: List of required Python libraries.
-- `confusion_matrices.png`: Visualization of model accuracy.
-- `roc_curve.png`: Visualization of AUC performance.
-- `shap_summary.png`: Visualization of feature importance.
+- `main.py` — Full pipeline: data generation → training → evaluation  
+- `requirements.txt` — Dependencies  
+- `confusion_matrices.png` — Confusion matrix comparison  
+- `roc_curve.png` — ROC/AUC performance visualization  
+- `shap_summary.png` — SHAP feature importance visualization  
 
 ## 🛠️ Installation & Usage
 
-1. **Install Dependencies:**
-
+1. Install dependencies:
     ```bash
     pip install -r requirements.txt
     ```
 
-2. **Run the Pipeline:**
-
+2. Run the pipeline:
     ```bash
     python main.py
     ```
-
-    This will generate the synthetic dataset, train both models, print
-    classification reports, and save the evaluation plots.
+    This generates the synthetic dataset, trains both models, prints
+    reports, and saves evaluation plots.
 
 ---
 
 ## 📊 Methodology & Results
 
-The implementation follows a rigorous pipeline involving preprocessing,
-stratified splitting, and SMOTE balancing. Below are the generated results.
+The implementation follows a rigorous pipeline: preprocessing,
+stratified splitting, SMOTE balancing, and dual-model evaluation.
+
+---
+
+### 📉 Confusion Matrices
+
+![Confusion Matrices](confusion_matrices.png)
+
+- **Random Forest:** Perfect performance (0 FP, 0 FN)  
+- **DNN:** Very strong performance with only **1 false negative**
 
 ---
 
@@ -63,7 +65,7 @@ stratified splitting, and SMOTE balancing. Below are the generated results.
 
 ![ROC Curve](roc_curve.png)
 
-Both models achieved **AUC > 0.99**, confirming excellent sensitivity and
+Both models achieved **AUC > 0.99**, confirming strong sensitivity and
 specificity.
 
 ---
@@ -72,18 +74,12 @@ specificity.
 
 ![SHAP Summary](shap_summary.png)
 
-SHAP analysis confirmed that `asn_risk` and `geo_velocity` are the strongest
-predictors of fraud.
-
----
-
-### 1. Confusion Matrix Analysis
-
-- **Random Forest:** Perfect separation (0 False Positives, 0 False Negatives).
-- **Deep Neural Network:** Strong performance with only **1 False Negative**.
+SHAP confirms that `asn_risk` and `geo_velocity` are the most influential
+fraud indicators.
 
 ---
 
 ## 📜 License
 
-This project is part of academic research at Imam Muhammad Ibn Saud Islamic University.
+This project is part of academic research at Imam Muhammad Ibn Saud
+Islamic University.
